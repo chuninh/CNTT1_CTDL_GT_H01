@@ -52,7 +52,7 @@ class LinkedQueue:
     def dequeue(self):
         """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
         (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
-        if self.is_empty:
+        if self.is_empty():
             raise IndexError("hàng đợi rỗng")
         value = self.head
         self.head = self.head.next
@@ -75,7 +75,29 @@ class LinkedQueue:
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Máy có mã bảo hành value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        
+        current = self.head
+        previous = None
+
+        while current is not None:
+            if current.value == value:
+
+                # Trường hợp xóa node đầu
+                if previous is None:
+                    self.head = current.next
+                else:
+                    previous.next = current.next
+
+                # Trường hợp xóa node cuối
+                if current == self.tail:
+                    self.tail = previous
+
+                self._size -= 1
+                return True
+
+            previous = current
+            current = current.next
+
+        return False
         # PHA_2
         pass
     
